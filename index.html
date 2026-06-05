@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malkia Health – Maternal & Child Wellness</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--border:#30363d;--primary:#e8956d;--primary-light:#f2b49a;--secondary:#7fb3a0;--accent:#c9a96e;--text:#e6edf3;--muted:#8b949e;--danger:#e05c5c;--success:#3fb950;--warn:#f0a500;--radius:16px;--radius-sm:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* LANDING */
+#landing{background:linear-gradient(145deg,#0d1117 0%,#1a1228 50%,#0d1f1a 100%);position:relative;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;pointer-events:none}
+.orb1{width:400px;height:400px;background:var(--primary);top:-100px;right:-80px}
+.orb2{width:300px;height:300px;background:var(--secondary);bottom:50px;left:-60px}
+.orb3{width:200px;height:200px;background:var(--accent);top:40%;left:40%}
+.landing-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;position:relative;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.logo-text span{color:var(--primary)}
+.nav-btn{padding:9px 22px;background:rgba(232,149,109,.15);border:1px solid rgba(232,149,109,.4);color:var(--primary-light);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .25s}
+.nav-btn:hover{background:rgba(232,149,109,.28);transform:translateY(-1px)}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px 20px;position:relative;z-index:10}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(127,179,160,.15);border:1px solid rgba(127,179,160,.35);border-radius:50px;padding:6px 16px;font-size:12px;color:var(--secondary);margin-bottom:24px;letter-spacing:.5px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,8vw,56px);line-height:1.15;margin-bottom:16px;max-width:520px}
+.hero h1 em{font-style:italic;color:var(--primary)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:380px;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--primary),#d4764c);color:#fff;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s;box-shadow:0 8px 24px rgba(232,149,109,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,149,109,.4)}
+.btn-ghost{padding:14px 28px;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;cursor:pointer;transition:all .25s}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.features-strip{display:flex;padding:24px 28px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:10}
+.features-strip::-webkit-scrollbar{display:none}
+.feature-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:50px;padding:10px 18px;margin-right:10px;font-size:13px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:1000;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:32px 28px 40px;position:relative;animation:slideUp .3s ease;max-height:90vh;overflow-y:auto}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 28px}
+.modal-title{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px}
+.modal-sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+.tab-toggle{display:flex;background:rgba(255,255,255,.05);border-radius:12px;padding:4px;margin-bottom:24px}
+.tab-btn{flex:1;padding:10px;background:transparent;border:none;border-radius:9px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:var(--card2);color:var(--text)}
+.input-group{margin-bottom:16px}
+.input-label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.input-wrap{position:relative}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted)}
+.form-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px 13px 42px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--primary)}
+.form-input::placeholder{color:var(--muted)}
+.otp-hint{font-size:12px;color:var(--muted);margin-top:5px}
+.sign-in-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--primary),#d4764c);border:none;border-radius:var(--radius-sm);color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px;transition:all .25s;box-shadow:0 6px 20px rgba(232,149,109,.3)}
+.sign-in-btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(232,149,109,.4)}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:13px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.close-modal{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.06);border:none;width:32px;height:32px;border-radius:50%;color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.otp-screen{display:none}
+.otp-screen.show{display:block}
+.auth-form.hide{display:none}
+.otp-inputs{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.otp-box{width:52px;height:56px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;text-align:center;font-size:22px;font-weight:600;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.otp-box:focus{border-color:var(--primary)}
+
+/* ══════ QUESTIONNAIRE ══════ */
+#questionnaire{background:var(--bg);overflow-y:auto}
+.q-header{background:linear-gradient(135deg,#1a1228,#0d1f1a);padding:24px 20px 20px;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border)}
+.q-progress-bar{height:4px;background:var(--border);border-radius:2px;margin-top:14px;overflow:hidden}
+.q-progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px;transition:width .4s ease}
+.q-step-label{font-size:12px;color:var(--muted);margin-top:6px}
+.q-content{padding:24px 20px 100px;max-width:560px;margin:0 auto}
+.q-section-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:4px;color:var(--text)}
+.q-section-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.q-field{margin-bottom:20px}
+.q-label{font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px;display:block}
+.q-label .req{color:var(--primary);margin-left:2px}
+.q-label .opt{color:var(--muted);font-size:12px;font-weight:400;margin-left:4px}
+.q-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+.q-input:focus{border-color:var(--primary)}
+.q-input::placeholder{color:var(--muted)}
+.q-select{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b949e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.q-select:focus{border-color:var(--primary)}
+.radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radio-grid.single-col{grid-template-columns:1fr}
+.radio-option{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;cursor:pointer;transition:all .2s;user-select:none}
+.radio-option:hover{border-color:rgba(232,149,109,.4)}
+.radio-option input{accent-color:var(--primary);width:16px;height:16px;flex-shrink:0}
+.radio-option.checked{border-color:var(--primary);background:rgba(232,149,109,.08)}
+.checkbox-option{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;cursor:pointer;transition:all .2s;margin-bottom:8px;user-select:none}
+.checkbox-option input{accent-color:var(--primary);width:16px;height:16px;flex-shrink:0}
+.checkbox-option.checked{border-color:var(--secondary);background:rgba(127,179,160,.08)}
+.q-footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:16px 20px;display:flex;gap:12px;z-index:50}
+.q-btn-back{flex:1;padding:14px;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:15px;cursor:pointer;transition:all .2s}
+.q-btn-back:hover{border-color:var(--text);color:var(--text)}
+.q-btn-next{flex:2;padding:14px;background:linear-gradient(135deg,var(--primary),#d4764c);border:none;color:#fff;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(232,149,109,.3);transition:all .25s}
+.q-btn-next:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,149,109,.4)}
+.emergency-alert{background:rgba(224,92,92,.12);border:1px solid rgba(224,92,92,.5);border-radius:var(--radius);padding:16px;margin-bottom:20px;display:none}
+.emergency-alert.show{display:flex;gap:12px;align-items:flex-start}
+.emergency-title{font-size:15px;font-weight:700;color:var(--danger);margin-bottom:4px}
+.emergency-body{font-size:13px;color:rgba(255,255,255,.8);line-height:1.5}
+.conditional-section{display:none}
+.conditional-section.show{display:block}
+
+/* VERIFICATION */
+#verification{background:var(--bg);overflow-y:auto}
+.verify-wrap{max-width:480px;margin:0 auto;padding:40px 20px 100px;text-align:center}
+.verify-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 24px}
+.verify-title{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px}
+.verify-sub{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:32px}
+.verify-steps{text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:24px}
+.verify-step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
+.verify-step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;background:rgba(232,149,109,.15);border:1px solid rgba(232,149,109,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--primary);flex-shrink:0}
+.step-text{font-size:14px;line-height:1.5;padding-top:3px}
+.step-text strong{display:block;margin-bottom:2px}
+.step-text span{color:var(--muted);font-size:13px}
+.enrolled-section{background:rgba(127,179,160,.08);border:1px solid rgba(127,179,160,.3);border-radius:var(--radius);padding:20px;margin-bottom:28px;text-align:left}
+.enrolled-title{font-size:14px;font-weight:600;color:var(--secondary);margin-bottom:12px}
+.enrolled-item{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 0;color:var(--muted)}
+.enrolled-item::before{content:'✓';color:var(--success);font-weight:700;flex-shrink:0}
+
+/* DASHBOARD */
+#dashboard{background:var(--bg)}
+.dash-header{background:linear-gradient(135deg,#1a1228 0%,#0d1f1a 100%);padding:20px 20px 28px;position:relative;overflow:hidden}
+.dash-header::after{content:'';position:absolute;bottom:-20px;left:0;right:0;height:40px;background:var(--bg);border-radius:20px 20px 0 0}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.greeting{font-size:13px;color:var(--muted);margin-bottom:2px}
+.greeting-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.avatar{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pregnancy-card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:18px;display:flex;justify-content:space-between;align-items:center}
+.preg-label{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:4px}
+.preg-week{font-size:28px;font-weight:700;color:#fff}
+.preg-info{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px}
+.preg-visual{width:70px;height:70px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative}
+.progress-ring{position:absolute;inset:-4px}
+.dash-content{padding:16px 20px 90px;flex:1;overflow-y:auto}
+.section-title{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.qa-btn{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.qa-btn:hover{border-color:var(--primary);transform:translateY(-2px)}
+.qa-icon{font-size:22px;margin-bottom:6px}
+.qa-label{font-size:11px;color:var(--muted);line-height:1.3}
+.cards-scroll{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin-bottom:28px;padding-bottom:4px}
+.cards-scroll::-webkit-scrollbar{display:none}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:180px;flex-shrink:0}
+.mini-card-icon{font-size:24px;margin-bottom:10px}
+.mini-card-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.mini-card-value{font-size:18px;font-weight:600}
+.mini-card-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.alert-card{background:rgba(232,149,109,.1);border:1px solid rgba(232,149,109,.3);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start;margin-bottom:28px;cursor:pointer}
+.alert-icon-wrap{width:40px;height:40px;background:rgba(232,149,109,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.alert-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.alert-body{font-size:13px;color:var(--muted);line-height:1.5}
+.vacc-list{margin-bottom:28px}
+.vacc-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.vacc-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.vacc-dot.done{background:var(--success)}
+.vacc-dot.pending{background:var(--accent)}
+.vacc-dot.overdue{background:var(--danger)}
+.vacc-name{font-size:14px;font-weight:500}
+.vacc-date{font-size:12px;color:var(--muted)}
+.vacc-badge{margin-left:auto;font-size:11px;padding:4px 10px;border-radius:50px;font-weight:500}
+.vacc-badge.done{background:rgba(63,185,80,.15);color:var(--success)}
+.vacc-badge.pending{background:rgba(201,169,110,.15);color:var(--accent)}
+.vacc-badge.overdue{background:rgba(224,92,92,.15);color:var(--danger)}
+
+/* CHAT */
+.chat-panel{display:none;position:fixed;inset:0;background:var(--bg);z-index:500;flex-direction:column}
+.chat-panel.open{display:flex}
+.chat-header{background:var(--card);border-bottom:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;gap:14px}
+.back-btn{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;padding:4px}
+.chat-ai-info{flex:1}
+.chat-ai-name{font-weight:600;font-size:15px}
+.chat-ai-status{font-size:12px;color:var(--success)}
+.chat-ai-avatar{width:38px;height:38px;background:linear-gradient(135deg,var(--secondary),#5a9e89);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.chat-messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:82%;line-height:1.6;font-size:14px;padding:12px 16px;border-radius:18px;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.ai{background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:linear-gradient(135deg,var(--primary),#d4764c);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-input-wrap{background:var(--card);border-top:1px solid var(--border);padding:14px 16px;display:flex;gap:10px;align-items:center}
+.chat-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:50px;padding:12px 18px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none}
+.chat-input:focus{border-color:var(--primary)}
+.chat-input::placeholder{color:var(--muted)}
+.send-btn{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),#d4764c);border:none;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;padding:10px 0 18px;z-index:100}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0;transition:all .2s}
+.nav-item .nav-icon{font-size:20px}
+.nav-item .nav-lbl{font-size:10px;color:var(--muted)}
+.nav-item.active .nav-lbl{color:var(--primary)}
+.typing-dots{display:flex;gap:4px;padding:4px 0;align-items:center}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LANDING ═══════════ -->
+<div id="landing" class="screen active">
+  <div class="bg-orb orb1"></div><div class="bg-orb orb2"></div><div class="bg-orb orb3"></div>
+  <nav class="landing-nav">
+    <div class="logo"><div class="logo-icon">👑</div><div class="logo-text">Malkia <span>Health</span></div></div>
+    <button class="nav-btn" onclick="openModal()">Sign In</button>
+  </nav>
+  <div class="hero">
+    <div class="hero-badge"><span>✦</span> Maternal &amp; Child Wellness · East Africa</div>
+    <h1>Your Health, <em>Your Kingdom</em></h1>
+    <p>AI-powered maternal care, vaccination tracking, and personalized health guidance — available in English &amp; Kiswahili.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Get Started Free</button>
+      <button class="btn-ghost" onclick="openModal()">Sign In</button>
+    </div>
+  </div>
+  <div class="features-strip">
+    <div class="feature-chip">🤱 Pregnancy Tracker</div>
+    <div class="feature-chip">💉 Vaccination Schedules</div>
+    <div class="feature-chip">🤖 AI Health Assistant</div>
+    <div class="feature-chip">📵 Works Offline</div>
+    <div class="feature-chip">🌍 Kiswahili Support</div>
+    <div class="feature-chip">🚨 Emergency Alerts</div>
+  </div>
+</div>
+
+<!-- ═══════════ AUTH MODAL ═══════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal()">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-title">Welcome 👑</div>
+    <div class="modal-sub">Sign in or create your Malkia Health account</div>
+    <div class="tab-toggle">
+      <button class="tab-btn active" id="emailTab" onclick="switchTab('email')">Email</button>
+      <button class="tab-btn" id="phoneTab" onclick="switchTab('phone')">Phone / SMS</button>
+    </div>
+    <!-- Email -->
+    <div id="emailForm" class="auth-form">
+      <div class="input-group">
+        <label class="input-label">Email Address</label>
+        <div class="input-wrap"><span class="input-icon">✉️</span><input type="email" class="form-input" id="emailInput" placeholder="amina@example.com"></div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Password</label>
+        <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" class="form-input" id="passInput" placeholder="••••••••"></div>
+      </div>
+      <button class="sign-in-btn" onclick="simulateEmailSignIn()">Sign In with Email</button>
+      <div class="divider">new here?</div>
+      <button class="btn-ghost" style="width:100%;text-align:center;" onclick="simulateEmailSignIn()">Create Account</button>
+    </div>
+    <!-- Phone -->
+    <div id="phoneForm" class="auth-form hide">
+      <div class="input-group">
+        <label class="input-label">Phone Number</label>
+        <div class="input-wrap"><span class="input-icon">📱</span><input type="tel" class="form-input" id="phoneInput" placeholder="+254 7XX XXX XXX"></div>
+        <div class="otp-hint">We'll send a 4-digit OTP via SMS</div>
+      </div>
+      <button class="sign-in-btn" onclick="sendOTP()">Send OTP</button>
+    </div>
+    <!-- OTP -->
+    <div class="otp-screen" id="otpScreen">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;">Enter the 4-digit code sent to <strong id="otpTarget" style="color:var(--text)"></strong></p>
+      <div class="otp-inputs">
+        <input type="text" maxlength="1" class="otp-box" id="otp1" oninput="otpNext(this,'otp2')">
+        <input type="text" maxlength="1" class="otp-box" id="otp2" oninput="otpNext(this,'otp3')">
+        <input type="text" maxlength="1" class="otp-box" id="otp3" oninput="otpNext(this,'otp4')">
+        <input type="text" maxlength="1" class="otp-box" id="otp4" oninput="otpVerify()">
+      </div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:20px;">Demo: enter any 4 digits to continue</p>
+      <button class="sign-in-btn" onclick="goToQuestionnaire()">Verify &amp; Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ QUESTIONNAIRE ═══════════ -->
+<div id="questionnaire" class="screen">
+  <div class="q-header">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700">New Patient Registration</div>
+        <div class="q-step-label" id="stepLabel">Step 1 of 7</div>
+      </div>
+      <div style="font-size:22px">👑</div>
+    </div>
+    <div class="q-progress-bar"><div class="q-progress-fill" id="progressFill" style="width:14%"></div></div>
+  </div>
+
+  <div class="q-content" id="qContent"><!-- steps rendered by JS --></div>
+
+  <div class="q-footer">
+    <button class="q-btn-back" id="qBackBtn" onclick="qBack()">← Back</button>
+    <button class="q-btn-next" id="qNextBtn" onclick="qNext()">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════════ VERIFICATION ═══════════ -->
+<div id="verification" class="screen">
+  <div class="verify-wrap">
+    <div class="verify-icon">✅</div>
+    <div class="verify-title">Registration Complete!</div>
+    <div class="verify-sub">Your information has been securely submitted. Here's what happens next to verify your account.</div>
+    <div class="verify-steps">
+      <div class="verify-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>SMS / Email Confirmation</strong><span>A confirmation code has been sent to your phone/email. Check your messages within 5 minutes.</span></div>
+      </div>
+      <div class="verify-step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Health Worker Review</strong><span>A licensed healthcare worker will review your profile within 24 hours and may reach out if further information is needed.</span></div>
+      </div>
+      <div class="verify-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>ID Verification (Optional)</strong><span>If you provided a National ID, it will be verified against national health records for enhanced services.</span></div>
+      </div>
+      <div class="verify-step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>Full Access Unlocked</strong><span>Once verified, you'll receive full access to all Malkia Health features including the AI assistant, vaccination scheduler, and clinic booking.</span></div>
+      </div>
+    </div>
+    <div class="enrolled-section">
+      <div class="enrolled-title">🎉 You've been automatically enrolled for:</div>
+      <div class="enrolled-item">Health reminders &amp; appointment alerts</div>
+      <div class="enrolled-item">Personalized vaccination schedules</div>
+      <div class="enrolled-item">Antenatal care tracking</div>
+      <div class="enrolled-item">AI health assistant support</div>
+      <div class="enrolled-item">Maternal health education messages</div>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:15px;font-size:16px" onclick="goToDashboard()">Go to My Dashboard →</button>
+  </div>
+</div>
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<div id="dashboard" class="screen">
+  <div class="dash-header">
+    <div class="dash-top">
+      <div><div class="greeting">Good morning,</div><div class="greeting-name" id="dashName">Amina</div></div>
+      <div class="avatar">👑</div>
+    </div>
+    <div class="pregnancy-card">
+      <div>
+        <div class="preg-label">Current Week</div>
+        <div class="preg-week">28 weeks</div>
+        <div class="preg-info">2nd Trimester · 84 days to go</div>
+      </div>
+      <div class="preg-visual">🤰
+        <svg class="progress-ring" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>
+          <circle cx="40" cy="40" r="36" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="226" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="dash-content">
+    <div class="alert-card" onclick="openChat()">
+      <div class="alert-icon-wrap">🤖</div>
+      <div><div class="alert-title">AI Health Assistant</div><div class="alert-body">Ask about your symptoms, nutrition, or baby milestones. Available 24/7 in English &amp; Kiswahili.</div></div>
+    </div>
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-actions">
+      <div class="qa-btn" onclick="openChat()"><div class="qa-icon">💬</div><div class="qa-label">Ask AI</div></div>
+      <div class="qa-btn"><div class="qa-icon">📅</div><div class="qa-label">Book Clinic</div></div>
+      <div class="qa-btn"><div class="qa-icon">💉</div><div class="qa-label">Vaccines</div></div>
+      <div class="qa-btn"><div class="qa-icon">🚨</div><div class="qa-label">Emergency</div></div>
+    </div>
+    <div class="section-title">Health Overview</div>
+    <div class="cards-scroll">
+      <div class="mini-card"><div class="mini-card-icon">⚖️</div><div class="mini-card-label">Weight Gain</div><div class="mini-card-value">+8.2 kg</div><div class="mini-card-sub">On track ✓</div></div>
+      <div class="mini-card"><div class="mini-card-icon">❤️</div><div class="mini-card-label">BP Last Visit</div><div class="mini-card-value">118/76</div><div class="mini-card-sub">Normal range</div></div>
+      <div class="mini-card"><div class="mini-card-icon">🩸</div><div class="mini-card-label">Haemoglobin</div><div class="mini-card-value">11.8 g/dL</div><div class="mini-card-sub">Mild anaemia</div></div>
+      <div class="mini-card"><div class="mini-card-icon">🌞</div><div class="mini-card-label">Next ANC Visit</div><div class="mini-card-value">Jun 12</div><div class="mini-card-sub">8 days away</div></div>
+    </div>
+    <div class="section-title">Upcoming Vaccinations</div>
+    <div class="vacc-list">
+      <div class="vacc-item"><div class="vacc-dot done"></div><div><div class="vacc-name">BCG (Tuberculosis)</div><div class="vacc-date">Given at birth</div></div><span class="vacc-badge done">Done</span></div>
+      <div class="vacc-item"><div class="vacc-dot done"></div><div><div class="vacc-name">OPV (Polio) – Dose 1</div><div class="vacc-date">6 weeks — Completed</div></div><span class="vacc-badge done">Done</span></div>
+      <div class="vacc-item"><div class="vacc-dot pending"></div><div><div class="vacc-name">PCV (Pneumococcus) – Dose 2</div><div class="vacc-date">Due Jun 14, 2026</div></div><span class="vacc-badge pending">Due Soon</span></div>
+      <div class="vacc-item"><div class="vacc-dot overdue"></div><div><div class="vacc-name">Rotavirus – Dose 2</div><div class="vacc-date">Was due May 28, 2026</div></div><span class="vacc-badge overdue">Overdue</span></div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item active"><span class="nav-icon">🏠</span><span class="nav-lbl">Home</span></div>
+    <div class="nav-item" onclick="openChat()"><span class="nav-icon">💬</span><span class="nav-lbl">AI Chat</span></div>
+    <div class="nav-item"><span class="nav-icon">📋</span><span class="nav-lbl">Records</span></div>
+    <div class="nav-item"><span class="nav-icon">👶</span><span class="nav-lbl">Baby</span></div>
+    <div class="nav-item"><span class="nav-icon">👤</span><span class="nav-lbl">Profile</span></div>
+  </nav>
+</div>
+
+<!-- ═══════════ CHAT PANEL ═══════════ -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <button class="back-btn" onclick="closeChat()">←</button>
+    <div class="chat-ai-avatar">🤖</div>
+    <div class="chat-ai-info"><div class="chat-ai-name">Mama AI Assistant</div><div class="chat-ai-status">● Online</div></div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg ai">Habari! 👋 I'm your Malkia Health AI. You're at 28 weeks — how are you feeling today? I can help with symptoms, nutrition, baby movements, or anything else.</div>
+    <div class="msg ai"><b>Quick questions:</b><br>• "My feet are swollen, is this normal?"<br>• "What should I eat this trimester?"<br>• "When should I feel baby kick?"</div>
+  </div>
+  <div class="chat-input-wrap">
+    <input class="chat-input" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="send-btn" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+// ── AUTH ──
+function openModal(){document.getElementById('authModal').classList.add('open')}
+function closeModal(){document.getElementById('authModal').classList.remove('open')}
+function switchTab(t){
+  document.getElementById('emailTab').classList.toggle('active',t==='email');
+  document.getElementById('phoneTab').classList.toggle('active',t==='phone');
+  document.getElementById('emailForm').classList.toggle('hide',t!=='email');
+  document.getElementById('phoneForm').classList.toggle('hide',t!=='phone');
+  document.getElementById('otpScreen').classList.remove('show');
+}
+function simulateEmailSignIn(){
+  const email=document.getElementById('emailInput').value||'amina@example.com';
+  const name=email.split('@')[0];
+  window._userName=name.charAt(0).toUpperCase()+name.slice(1);
+  closeModal();
+  goToQuestionnaire();
+}
+function sendOTP(){
+  const phone=document.getElementById('phoneInput').value||'+254 700 000 000';
+  document.getElementById('otpTarget').textContent=phone;
+  document.getElementById('phoneForm').classList.add('hide');
+  document.getElementById('otpScreen').classList.add('show');
+  document.getElementById('otp1').focus();
+}
+function otpNext(el,nextId){if(el.value.length===1)document.getElementById(nextId).focus()}
+function otpVerify(){
+  const v=['otp1','otp2','otp3','otp4'].map(id=>document.getElementById(id).value);
+  if(v.every(x=>x.length===1))setTimeout(goToQuestionnaire,300);
+}
+
+// ── SCREENS ──
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goToQuestionnaire(){closeModal();show('questionnaire');renderStep()}
+function goToVerification(){show('verification')}
+function goToDashboard(){
+  document.getElementById('dashName').textContent=window._userName||'Amina';
+  show('dashboard');
+}
+
+// ════════════════════════════════
+// QUESTIONNAIRE ENGINE
+// ════════════════════════════════
+let qStep=0;
+const totalSteps=7;
+
+function qStepData(s){
+  const steps=[
+    // ── 0: Personal Info ──
+    {title:'Personal Information',sub:'Tell us about yourself so we can personalise your care.',fields:`
+      <div class="q-field"><label class="q-label">Full Name<span class="req">*</span></label><input class="q-input" id="f_name" placeholder="e.g. Amina Wanjiru"></div>
+      <div class="q-field"><label class="q-label">Gender<span class="req">*</span></label>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="gender" value="Female"> Female</label>
+          <label class="radio-option"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="radio-option" style="grid-column:span 2"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+        </div>
+      </div>
+      <div class="q-field"><label class="q-label">Date of Birth<span class="req">*</span></label><input type="date" class="q-input" id="f_dob"></div>
+      <div class="q-field"><label class="q-label">National ID <span class="opt">(Optional)</span></label><input class="q-input" id="f_nid" placeholder="ID Number"></div>
+      <div class="q-field"><label class="q-label">Mobile Phone<span class="req">*</span></label><input type="tel" class="q-input" id="f_phone" placeholder="+254 7XX XXX XXX"></div>
+      <div class="q-field"><label class="q-label">Email Address <span class="opt">(Optional)</span></label><input type="email" class="q-input" id="f_email" placeholder="you@example.com"></div>
+    `},
+    // ── 1: Location ──
+    {title:'Location Information',sub:'Your location helps us connect you to nearby health facilities.',fields:`
+      <div class="q-field"><label class="q-label">Country<span class="req">*</span></label>
+        <select class="q-select" id="f_country">
+          <option value="">Select country</option>
+          <option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Other</option>
+        </select>
+      </div>
+      <div class="q-field"><label class="q-label">County / District<span class="req">*</span></label><input class="q-input" id="f_county" placeholder="e.g. Nairobi County"></div>
+      <div class="q-field"><label class="q-label">Village / Town<span class="req">*</span></label><input class="q-input" id="f_town" placeholder="e.g. Kibera"></div>
+      <div class="q-field"><label class="q-label">Nearest Health Facility</label><input class="q-input" id="f_facility" placeholder="e.g. Pumwani Maternity Hospital"></div>
+    `},
+    // ── 2: Healthcare Profile ──
+    {title:'Healthcare Profile',sub:'Help us understand your current health situation.',fields:`
+      <div class="q-field"><label class="q-label">I am registering for:<span class="req">*</span></label>
+        <div class="radio-grid single-col" id="regForGroup">
+          <label class="radio-option"><input type="radio" name="regFor" value="Myself"> Myself</label>
+          <label class="radio-option"><input type="radio" name="regFor" value="My Child"> My Child</label>
+          <label class="radio-option"><input type="radio" name="regFor" value="Both"> Both Myself and My Child</label>
+          <label class="radio-option"><input type="radio" name="regFor" value="Family Member"> A Family Member</label>
+        </div>
+      </div>
+      <div class="q-field"><label class="q-label">Blood Group <span class="opt">(if known)</span></label>
+        <select class="q-select" id="f_blood">
+          <option value="">Select blood group</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="q-field"><label class="q-label">Existing Medical Conditions <span class="opt">(tick all that apply)</span></label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="Diabetes"> Diabetes</label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="Hypertension"> Hypertension</label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="Asthma"> Asthma</label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="HIV/AIDS"> HIV/AIDS</label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="Epilepsy"> Epilepsy</label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="Other"> Other</label>
+        <label class="checkbox-option"><input type="checkbox" name="conditions" value="None"> None</label>
+      </div>
+      <div class="q-field"><label class="q-label">Do you have allergies?</label>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="allergy" value="Yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="allergy" value="No"> No</label>
+        </div>
+        <div style="margin-top:10px"><input class="q-input" id="f_allergyList" placeholder="List your allergies (if Yes)"></div>
+      </div>
+    `},
+    // ── 3: Maternal Health ──
+    {title:'Maternal Health',sub:'These questions help us provide pregnancy-specific care.',fields:`
+      <div class="q-field"><label class="q-label">Are you currently pregnant?<span class="req">*</span></label>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="pregnant" value="Yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="pregnant" value="No"> No</label>
+        </div>
+      </div>
+      <div class="q-field"><label class="q-label">How many weeks pregnant? <span class="opt">(if yes)</span></label><input type="number" class="q-input" id="f_weeks" placeholder="e.g. 28" min="1" max="42"></div>
+      <div class="q-field"><label class="q-label">Is this your:</label>
+        <select class="q-select" id="f_pregNum">
+          <option value="">Select</option>
+          <option>First Pregnancy</option><option>Second Pregnancy</option><option>Third Pregnancy</option><option>Fourth Pregnancy or More</option>
+        </select>
+      </div>
+      <div class="q-field"><label class="q-label">Have you attended an antenatal clinic visit?</label>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="anc" value="Yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="anc" value="No"> No</label>
+        </div>
+      </div>
+      <div class="q-field"><label class="q-label">Current symptoms <span class="opt">(tick all that apply)</span></label>
+        <label class="checkbox-option"><input type="checkbox" name="maternalSymp" value="Severe headache"> Severe headache</label>
+        <label class="checkbox-option"><input type="checkbox" name="maternalSymp" value="Swelling of hands or face"> Swelling of hands or face</label>
+        <label class="checkbox-option"><input type="checkbox" name="maternalSymp" value="Bleeding"> Bleeding</label>
+        <label class="checkbox-option"><input type="checkbox" name="maternalSymp" value="Fever"> Fever</label>
+        <label class="checkbox-option"><input type="checkbox" name="maternalSymp" value="Difficulty breathing"> Difficulty breathing</label>
+        <label class="checkbox-option"><input type="checkbox" name="maternalSymp" value="None"> None of these</label>
+      </div>
+      <div class="q-field"><label class="q-label">Expected Delivery Date</label><input type="date" class="q-input" id="f_edd"></div>
+    `},
+    // ── 4: Child Health ──
+    {title:"Child's Health",sub:"Register your child's health profile for vaccination tracking and care.",fields:`
+      <div class="q-field"><label class="q-label">Child's Full Name</label><input class="q-input" id="f_childName" placeholder="e.g. Jayden Otieno"></div>
+      <div class="q-field"><label class="q-label">Child's Date of Birth</label><input type="date" class="q-input" id="f_childDob"></div>
+      <div class="q-field"><label class="q-label">Child's Gender</label>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="childGender" value="Female"> Female</label>
+          <label class="radio-option"><input type="radio" name="childGender" value="Male"> Male</label>
+        </div>
+      </div>
+      <div class="q-field"><label class="q-label">Has your child received vaccinations?</label>
+        <div class="radio-grid">
+          <label class="radio-option"><input type="radio" name="childVacc" value="Yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="childVacc" value="No"> No</label>
+          <label class="radio-option" style="grid-column:span 2"><input type="radio" name="childVacc" value="Not Sure"> Not Sure</label>
+        </div>
+      </div>
+      <div class="q-field"><label class="q-label">Current health concerns <span class="opt">(tick all that apply)</span></label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="Fever"> Fever</label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="Cough"> Cough</label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="Diarrhea"> Diarrhea</label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="Skin Rash"> Skin Rash</label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="Poor Feeding"> Poor Feeding</label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="Other"> Other</label>
+        <label class="checkbox-option"><input type="checkbox" name="childConcerns" value="None"> None</label>
+      </div>
+    `},
+    // ── 5: Communication + Emergency Contact ──
+    {title:'Communication & Emergency Contact',sub:'How should we reach you and who to contact in emergencies?',fields:`
+      <div class="q-field"><label class="q-label">Preferred Language<span class="req">*</span></label>
+        <select class="q-select" id="f_lang">
+          <option value="">Select language</option>
+          <option>English</option><option>Swahili</option><option>Luganda</option><option>Kinyarwanda</option><option>Other</option>
+        </select>
+      </div>
+      <div class="q-field"><label class="q-label">Health reminder preferences <span class="opt">(tick all)</span></label>
+        <label class="checkbox-option"><input type="checkbox" name="reminder" value="SMS"> 📱 SMS</label>
+        <label class="checkbox-option"><input type="checkbox" name="reminder" value="WhatsApp"> 💬 WhatsApp</label>
+        <label class="checkbox-option"><input type="checkbox" name="reminder" value="Email"> ✉️ Email</label>
+        <label class="checkbox-option"><input type="checkbox" name="reminder" value="Voice Call"> 📞 Voice Call</label>
+      </div>
+      <div style="background:rgba(232,149,109,.08);border:1px solid rgba(232,149,109,.25);border-radius:var(--radius-sm);padding:16px;margin-bottom:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--primary);margin-bottom:12px">🚨 Emergency Contact</div>
+        <div class="q-field"><label class="q-label">Contact Name<span class="req">*</span></label><input class="q-input" id="f_ecName" placeholder="Full name"></div>
+        <div class="q-field"><label class="q-label">Relationship</label><input class="q-input" id="f_ecRel" placeholder="e.g. Husband, Mother"></div>
+        <div class="q-field" style="margin-bottom:0"><label class="q-label">Contact Phone<span class="req">*</span></label><input type="tel" class="q-input" id="f_ecPhone" placeholder="+254 7XX XXX XXX"></div>
+      </div>
+    `},
+    // ── 6: Consent + AI Risk Screening ──
+    {title:'Consent & Safety Screening',sub:'Almost done! Please review and consent to our privacy policy.',fields:`
+      <div style="background:rgba(127,179,160,.08);border:1px solid rgba(127,179,160,.25);border-radius:var(--radius-sm);padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;font-weight:600;color:var(--secondary);margin-bottom:12px">Privacy & Consent</div>
+        <div class="q-field" style="margin-bottom:12px"><label class="q-label">I consent to UzimaAI securely storing my health information<span class="req">*</span></label>
+          <div class="radio-grid"><label class="radio-option"><input type="radio" name="consent1" value="Yes"> Yes</label><label class="radio-option"><input type="radio" name="consent1" value="No"> No</label></div>
+        </div>
+        <div class="q-field" style="margin-bottom:12px"><label class="q-label">I agree to receive health reminders and educational messages</label>
+          <div class="radio-grid"><label class="radio-option"><input type="radio" name="consent2" value="Yes"> Yes</label><label class="radio-option"><input type="radio" name="consent2" value="No"> No</label></div>
+        </div>
+        <div class="q-field" style="margin-bottom:0"><label class="q-label">I authorize sharing information with licensed healthcare professionals when medically necessary</label>
+          <div class="radio-grid"><label class="radio-option"><input type="radio" name="consent3" value="Yes"> Yes</label><label class="radio-option"><input type="radio" name="consent3" value="No"> No</label></div>
+        </div>
+      </div>
+      <div class="q-field">
+        <label class="q-label" style="color:var(--danger)">🚨 Immediate Risk Screening — Are you experiencing any of the following RIGHT NOW?<span class="req">*</span></label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="Severe bleeding" onchange="checkEmergency()"> Severe bleeding</label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="Chest pain" onchange="checkEmergency()"> Chest pain</label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="Convulsions" onchange="checkEmergency()"> Convulsions</label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="Difficulty breathing" onchange="checkEmergency()"> Difficulty breathing</label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="High fever" onchange="checkEmergency()"> High fever</label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="Loss of consciousness" onchange="checkEmergency()"> Loss of consciousness</label>
+        <label class="checkbox-option"><input type="checkbox" name="emergency" value="None" onchange="checkEmergency()"> None of the above</label>
+      </div>
+      <div class="emergency-alert" id="emergencyAlert">
+        <div style="font-size:28px">🚨</div>
+        <div>
+          <div class="emergency-title">URGENT MEDICAL ATTENTION NEEDED</div>
+          <div class="emergency-body">Your symptoms may require immediate medical care. Please visit the nearest health facility immediately or call emergency services (999 / 112 / 0800 720 999).</div>
+        </div>
+      </div>
+    `}
+  ];
+  return steps[s];
+}
+
+function renderStep(){
+  const data=qStepData(qStep);
+  document.getElementById('stepLabel').textContent=`Step ${qStep+1} of ${totalSteps}`;
+  document.getElementById('progressFill').style.width=`${((qStep+1)/totalSteps)*100}%`;
+  document.getElementById('qContent').innerHTML=`
+    <div class="q-section-title">${data.title}</div>
+    <div class="q-section-sub">${data.sub}</div>
+    ${data.fields}
+  `;
+  // style radio/checkbox on click
+  document.querySelectorAll('.radio-option').forEach(el=>{
+    el.addEventListener('click',function(){
+      const name=this.querySelector('input').name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.closest('.radio-option').classList.remove('checked'));
+      this.classList.add('checked');
+    });
+  });
+  document.querySelectorAll('.checkbox-option').forEach(el=>{
+    el.addEventListener('click',function(){
+      const cb=this.querySelector('input');
+      this.classList.toggle('checked',cb.checked);
+    });
+  });
+  document.getElementById('qBackBtn').style.display=qStep===0?'none':'';
+  document.getElementById('qNextBtn').textContent=qStep===totalSteps-1?'Complete Registration ✓':'Continue →';
+}
+
+function checkEmergency(){
+  const cbs=document.querySelectorAll('input[name="emergency"]:checked');
+  const hasEmergency=[...cbs].some(c=>c.value!=='None');
+  document.getElementById('emergencyAlert').classList.toggle('show',hasEmergency);
+}
+
+function qNext(){
+  if(qStep<totalSteps-1){qStep++;renderStep();document.querySelector('.q-content').scrollTop=0;window.scrollTo(0,0)}
+  else{goToVerification()}
+}
+function qBack(){if(qStep>0){qStep--;renderStep();window.scrollTo(0,0)}}
+
+// ── DASHBOARD & CHAT ──
+function openChat(){document.getElementById('chatPanel').classList.add('open')}
+function closeChat(){document.getElementById('chatPanel').classList.remove('open')}
+
+const aiResponses=[
+  "At 28 weeks, swollen feet are very common — it's called oedema. Try elevating your feet when resting and reduce sodium intake. ⚠️ However, if swelling is sudden, severe, or accompanied by headaches or blurred vision, visit a clinic immediately as it could indicate pre-eclampsia.",
+  "For your 2nd trimester, focus on: 🥦 Iron-rich foods (spinach, beans, liver), 🥛 Calcium (milk, yoghurt, sardines), 🐟 Omega-3 (fish twice a week). Avoid raw fish, unpasteurised milk, and excess caffeine.",
+  "Baby kicks should be felt regularly from around 24–28 weeks. Aim for 10 movements in 2 hours. If your baby seems less active than usual, contact your midwife or visit a clinic — always better to be safe! 🤰",
+  "Your next ANC visit is June 12. Expect: blood pressure check, fundal height measurement, foetal heartbeat, and urine test. Would you like me to remind you 24 hours before?",
+  "Your haemoglobin level of 11.8 g/dL indicates mild anaemia. Take your iron supplements consistently with vitamin C juice (not tea/coffee) to improve absorption. 🍊"
+];
+let aiIdx=0;
+
+function sendMsg(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text)return;
+  const msgs=document.getElementById('chatMessages');
+  const u=document.createElement('div');u.className='msg user';u.textContent=text;msgs.appendChild(u);
+  input.value='';
+  const typing=document.createElement('div');typing.className='msg ai';
+  typing.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    const a=document.createElement('div');a.className='msg ai';a.innerHTML=aiResponses[aiIdx%aiResponses.length];aiIdx++;
+    msgs.appendChild(a);msgs.scrollTop=msgs.scrollHeight;
+  },1400);
+}
+</script>
+</body>
+</html>
